@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.emploi.controllers.ProfilController"
+      styleClass="page-container" spacing="16" maxWidth="600">
+
+    <Label text="👤 Mon Profil" styleClass="page-title"/>
+
+    <VBox styleClass="panel-card" spacing="14">
+        <Label text="Informations personnelles" styleClass="section-title"/>
+
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0">
+                <Label text="Prénom" styleClass="field-label"/>
+                <TextField fx:id="prenomField" styleClass="text-field-modern"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1">
+                <Label text="Nom" styleClass="field-label"/>
+                <TextField fx:id="nomField" styleClass="text-field-modern"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                <Label text="Email (non modifiable)" styleClass="field-label"/>
+                <TextField fx:id="emailField" styleClass="text-field-readonly"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Téléphone" styleClass="field-label"/>
+                <TextField fx:id="telephoneField" styleClass="text-field-modern"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Adresse" styleClass="field-label"/>
+                <TextField fx:id="adresseField" styleClass="text-field-modern"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label text="Formation / École" styleClass="field-label"/>
+                <TextField fx:id="formationField" styleClass="text-field-modern"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label text="Niveau d'étude" styleClass="field-label"/>
+                <ComboBox fx:id="niveauEtudeCombo" styleClass="combo-modern" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="btnSauvegarder" text="💾  Sauvegarder les modifications" styleClass="btn-primary" prefHeight="42"/>
+        <Label fx:id="statusLabel" styleClass="status-label"/>
+    </HBox>
+</VBox>

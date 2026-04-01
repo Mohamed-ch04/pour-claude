@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.emploi.controllers.OffresController"
+      styleClass="page-container" spacing="16">
+
+    <!-- Liste offres -->
+    <VBox styleClass="panel-left" prefWidth="280" spacing="8">
+        <Label text="Offres d'emploi" styleClass="panel-title"/>
+
+        <HBox spacing="8">
+            <TextField fx:id="rechercheField" promptText="Rechercher..." styleClass="text-field-modern" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnRechercher" text="🔍" styleClass="btn-secondary"/>
+        </HBox>
+
+        <Button fx:id="btnAjouterOffre" text="+ Ajouter une offre" styleClass="btn-outline" maxWidth="Infinity"/>
+        <ListView fx:id="offresListView" VBox.vgrow="ALWAYS" styleClass="list-modern"/>
+        <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+    </VBox>
+
+    <!-- Zone droite -->
+    <VBox HBox.hgrow="ALWAYS" spacing="12">
+
+        <!-- Formulaire ajout offre -->
+        <VBox fx:id="ajoutPane" styleClass="panel-card" spacing="10">
+            <Label text="Nouvelle offre" styleClass="panel-title"/>
+            <GridPane hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <VBox spacing="4" GridPane.columnIndex="0">
+                    <Label text="Titre du poste *" styleClass="field-label"/>
+                    <TextField fx:id="titrePField" promptText="Ex: Dev Java Junior" styleClass="text-field-modern"/>
+                </VBox>
+                <VBox spacing="4" GridPane.columnIndex="1">
+                    <Label text="Entreprise *" styleClass="field-label"/>
+                    <TextField fx:id="entreprisePField" promptText="Nom de l'entreprise" styleClass="text-field-modern"/>
+                </VBox>
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Lieu" styleClass="field-label"/>
+                    <TextField fx:id="lieuPField" promptText="Tunis, Paris..." styleClass="text-field-modern"/>
+                </VBox>
+                <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Type de contrat" styleClass="field-label"/>
+                    <ComboBox fx:id="typeContratCombo" promptText="CDI / CDD / Stage" styleClass="combo-modern" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                    <Label text="Salaire" styleClass="field-label"/>
+                    <TextField fx:id="salairePField" promptText="Ex: 800-1200 DT/mois" styleClass="text-field-modern"/>
+                </VBox>
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                    <Label text="Description" styleClass="field-label"/>
+                    <TextArea fx:id="descriptionPArea" promptText="Description du poste..." prefRowCount="3" styleClass="textarea-modern"/>
+                </VBox>
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                    <Label text="Compétences requises" styleClass="field-label"/>
+                    <TextArea fx:id="competencesPArea" promptText="Java, Spring, SQL..." prefRowCount="2" styleClass="textarea-modern"/>
+                </VBox>
+            </GridPane>
+            <HBox spacing="8">
+                <Button fx:id="btnSauvegarderOffre" text="💾 Sauvegarder" styleClass="btn-primary"/>
+                <Button fx:id="btnAnnulerOffre" text="Annuler" styleClass="btn-outline"/>
+            </HBox>
+        </VBox>
+
+        <!-- Détail offre sélectionnée -->
+        <VBox fx:id="detailPane" styleClass="panel-card" VBox.vgrow="ALWAYS" spacing="12">
+            <Label text="Détail de l'offre" styleClass="panel-title"/>
+            <Label fx:id="detailTitreLabel" styleClass="detail-title"/>
+            <HBox spacing="20">
+                <VBox spacing="2">
+                    <Label text="Entreprise" styleClass="detail-key"/>
+                    <Label fx:id="detailEntrepriseLabel" styleClass="detail-value"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Lieu" styleClass="detail-key"/>
+                    <Label fx:id="detailLieuLabel" styleClass="detail-value"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Contrat" styleClass="detail-key"/>
+                    <Label fx:id="detailContratLabel" styleClass="detail-value"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Salaire" styleClass="detail-key"/>
+                    <Label fx:id="detailSalaireLabel" styleClass="detail-value"/>
+                </VBox>
+            </HBox>
+            <TextArea fx:id="detailDescriptionArea" editable="false" VBox.vgrow="ALWAYS" styleClass="textarea-readonly"/>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Postuler avec :" styleClass="field-label"/>
+                <ComboBox fx:id="cvCombo" promptText="Choisir un CV" styleClass="combo-modern" prefWidth="200"/>
+                <Button fx:id="btnPostuler" text="✉ Postuler" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</HBox>

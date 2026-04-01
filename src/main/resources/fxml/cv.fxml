@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.emploi.controllers.CVController"
+      styleClass="page-container" spacing="16">
+
+    <!-- Liste des CVs -->
+    <VBox styleClass="panel-left" prefWidth="240" spacing="8">
+        <Label text="Mes CV" styleClass="panel-title"/>
+        <Button fx:id="btnNouveauCV" text="+ Nouveau CV" styleClass="btn-primary" maxWidth="Infinity"/>
+        <ListView fx:id="cvListView" VBox.vgrow="ALWAYS" styleClass="list-modern"/>
+        <HBox spacing="8">
+            <Button fx:id="btnSupprimer" text="🗑 Supprimer" styleClass="btn-danger" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button fx:id="btnExporterPDF" text="⬇ PDF" styleClass="btn-secondary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+        <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+    </VBox>
+
+    <!-- Formulaire CV -->
+    <VBox fx:id="formPane" HBox.hgrow="ALWAYS" spacing="12" styleClass="panel-right">
+        <Label text="Contenu du CV" styleClass="panel-title"/>
+
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-clean">
+            <VBox spacing="12" styleClass="form-scroll-content">
+
+                <VBox spacing="4">
+                    <Label text="Titre du CV" styleClass="field-label"/>
+                    <TextField fx:id="titreField" promptText="Ex: Développeur Java — Stage 2025" styleClass="text-field-modern"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Résumé / Profil professionnel" styleClass="field-label"/>
+                    <TextArea fx:id="resumeArea" promptText="Décrivez votre profil en 3-5 lignes..." prefRowCount="4" styleClass="textarea-modern"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Compétences" styleClass="field-label"/>
+                    <TextArea fx:id="competencesArea" promptText="Java, JavaFX, SQL, Git..." prefRowCount="3" styleClass="textarea-modern"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Expériences professionnelles" styleClass="field-label"/>
+                    <TextArea fx:id="experiencesArea" promptText="Stagiaire chez X (2024) : développement..." prefRowCount="4" styleClass="textarea-modern"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Formations" styleClass="field-label"/>
+                    <TextArea fx:id="formationsArea" promptText="Licence Informatique — FST (2022-2025)..." prefRowCount="3" styleClass="textarea-modern"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Langues" styleClass="field-label"/>
+                    <TextArea fx:id="languesArea" promptText="Français (courant), Anglais (B2), Arabe (natif)" prefRowCount="2" styleClass="textarea-modern"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Loisirs / Centres d'intérêt" styleClass="field-label"/>
+                    <TextArea fx:id="loisirsArea" promptText="Projets open-source, lecture, sport..." prefRowCount="2" styleClass="textarea-modern"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+
+        <Button fx:id="btnSauvegarder" text="💾  Sauvegarder le CV" styleClass="btn-primary" prefHeight="42"/>
+    </VBox>
+</HBox>

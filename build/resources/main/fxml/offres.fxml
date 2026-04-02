@@ -21,7 +21,7 @@
     </VBox>
 
     <!-- Zone droite -->
-    <VBox HBox.hgrow="ALWAYS" spacing="12">
+    <VBox prefWidth="600" spacing="12">
 
         <!-- Formulaire ajout offre -->
         <VBox fx:id="ajoutPane" styleClass="panel-card" spacing="10">

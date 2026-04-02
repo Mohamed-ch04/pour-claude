@@ -20,7 +20,7 @@ dependencies {
     // MySQL connector
     implementation 'mysql:mysql-connector-java:8.0.33'
 
-    // HTTP client pour Gemini API
+    // HTTP client (utile si tu continues avec OkHttp pour REST)
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 
     // JSON parsing
@@ -33,8 +33,17 @@ dependencies {
     // Password hashing
     implementation 'org.mindrot:jbcrypt:0.4'
 
+    // SDK officiel Gemini (pour Gemini 3 Preview)
+    implementation 'com.google.genai:google-genai:0.1.0'
+
+
+
     // Tests
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+
+
+
+
 }
 
 application {

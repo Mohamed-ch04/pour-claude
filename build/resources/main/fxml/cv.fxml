@@ -19,7 +19,7 @@
     </VBox>
 
     <!-- Formulaire CV -->
-    <VBox fx:id="formPane" HBox.hgrow="ALWAYS" spacing="12" styleClass="panel-right">
+    <VBox fx:id="formPane" prefWidth="600" spacing="12" styleClass="panel-right">
         <Label text="Contenu du CV" styleClass="panel-title"/>
 
         <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-clean">

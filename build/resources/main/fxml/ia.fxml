@@ -8,7 +8,7 @@
 
     <HBox alignment="CENTER_LEFT" spacing="12">
         <Label text="🤖 Assistant IA — Gemini" styleClass="page-title"/>
-        <ProgressIndicator fx:id="loadingIndicator" prefSize="24"/>
+        <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24"/>
         <Label fx:id="statusLabel" styleClass="status-label"/>
     </HBox>
 
@@ -16,45 +16,47 @@
 
         <!-- Onglet 1 : Amélioration CV -->
         <Tab text="📄  Améliorer mon CV" closable="false">
-            <HBox spacing="16" styleClass="tab-content">
+            <HBox spacing="16" style="-fx-padding: 16;">
                 <VBox spacing="10" prefWidth="320">
                     <Label text="Sélectionnez un CV" styleClass="field-label"/>
                     <ComboBox fx:id="cvComboIA" promptText="Choisir un CV" styleClass="combo-modern" maxWidth="Infinity"/>
                     <Label text="Poste visé" styleClass="field-label"/>
                     <TextField fx:id="posteViseField" promptText="Ex: Développeur Java, Data Analyst..." styleClass="text-field-modern"/>
                     <Button fx:id="btnAmeliorerCV" text="✨  Analyser et améliorer" styleClass="btn-ai" maxWidth="Infinity" prefHeight="42"/>
-                    <Label text="L'IA analysera votre CV et proposera des améliorations concrètes adaptées au poste visé." styleClass="hint-label" wrapText="true"/>
+                    <Label text="L'IA analysera votre CV et proposera des améliorations concrètes." styleClass="hint-label" wrapText="true"/>
                 </VBox>
-                <VBox VBox.hgrow="ALWAYS" spacing="6">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
                     <Label text="Suggestions de l'IA" styleClass="field-label"/>
                     <TextArea fx:id="cvResultArea" editable="false" VBox.vgrow="ALWAYS"
-                              promptText="Les suggestions apparaîtront ici..." styleClass="textarea-ai"/>
+                              promptText="Les suggestions apparaîtront ici..." styleClass="textarea-ai"
+                              prefHeight="300"/>
                 </VBox>
             </HBox>
         </Tab>
 
         <!-- Onglet 2 : Compétences manquantes -->
         <Tab text="🧩  Compétences manquantes" closable="false">
-            <HBox spacing="16" styleClass="tab-content">
+            <HBox spacing="16" style="-fx-padding: 16;">
                 <VBox spacing="10" prefWidth="320">
                     <Label text="Poste visé" styleClass="field-label"/>
                     <TextField fx:id="posteCompField" promptText="Ex: DevOps Engineer" styleClass="text-field-modern"/>
                     <Label text="Vos compétences actuelles" styleClass="field-label"/>
                     <TextArea fx:id="competencesActuellesArea" promptText="Java, MySQL, Git..."
-                              prefRowCount="5" styleClass="textarea-modern"/>
+                              prefHeight="150" styleClass="textarea-modern"/>
                     <Button fx:id="btnSuggererComp" text="🔍  Identifier les lacunes" styleClass="btn-ai" maxWidth="Infinity" prefHeight="42"/>
                 </VBox>
-                <VBox VBox.hgrow="ALWAYS" spacing="6">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
                     <Label text="Compétences recommandées" styleClass="field-label"/>
                     <TextArea fx:id="compResultArea" editable="false" VBox.vgrow="ALWAYS"
-                              promptText="Résultats de l'analyse..." styleClass="textarea-ai"/>
+                              promptText="Résultats de l'analyse..." styleClass="textarea-ai"
+                              prefHeight="300"/>
                 </VBox>
             </HBox>
         </Tab>
 
         <!-- Onglet 3 : Simulation entretien -->
         <Tab text="🎤  Simulation entretien" closable="false">
-            <VBox spacing="12" styleClass="tab-content">
+            <VBox spacing="12" style="-fx-padding: 16;">
                 <HBox spacing="12" alignment="CENTER_LEFT">
                     <VBox spacing="4">
                         <Label text="Poste" styleClass="field-label"/>
@@ -69,19 +71,20 @@
                     </VBox>
                 </HBox>
 
-                <HBox spacing="12" VBox.vgrow="ALWAYS">
+                <HBox spacing="12">
                     <VBox spacing="6" prefWidth="360">
                         <Label text="Questions d'entretien" styleClass="field-label"/>
-                        <TextArea fx:id="questionsArea" editable="false" VBox.vgrow="ALWAYS"
-                                  promptText="Les questions générées par l'IA..." styleClass="textarea-ai"/>
+                        <TextArea fx:id="questionsArea" editable="false"
+                                  promptText="Les questions générées par l'IA..." styleClass="textarea-ai"
+                                  prefHeight="200"/>
                     </VBox>
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
                         <Label text="Votre réponse" styleClass="field-label"/>
-                        <TextArea fx:id="reponseArea" VBox.vgrow="ALWAYS"
+                        <TextArea fx:id="reponseArea" prefHeight="120"
                                   promptText="Tapez votre réponse ici..." styleClass="textarea-modern"/>
                         <Button fx:id="btnEvaluerReponse" text="📊  Évaluer ma réponse" styleClass="btn-ai" prefHeight="36"/>
                         <Label text="Évaluation" styleClass="field-label"/>
-                        <TextArea fx:id="evaluationArea" editable="false" prefRowCount="5"
+                        <TextArea fx:id="evaluationArea" editable="false" prefHeight="120"
                                   promptText="L'IA évaluera votre réponse..." styleClass="textarea-ai"/>
                     </VBox>
                 </HBox>

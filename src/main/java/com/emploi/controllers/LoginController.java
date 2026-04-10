@@ -17,21 +17,25 @@ public class LoginController {
     @FXML private Label errorLabel;
     @FXML private Button loginBtn;
     @FXML private Hyperlink registerLink;
+    @FXML private Hyperlink forgotPasswordLink;
 
     private final UserService userService = new UserService();
 
     @FXML
     public void initialize() {
         errorLabel.setVisible(false);
+
+        // Actions
         loginBtn.setOnAction(e -> handleLogin());
-        registerLink.setOnAction(e -> ouvrirInscription());
-        // Permettre login avec Entrée
         passwordField.setOnAction(e -> handleLogin());
+        registerLink.setOnAction(e -> ouvrirInscription());
+        forgotPasswordLink.setOnAction(e -> ouvrirMotDePasseOublie());
     }
 
+    /** Connexion utilisateur */
     private void handleLogin() {
         String email = emailField.getText().trim();
-        String mdp   = passwordField.getText();
+        String mdp = passwordField.getText();
 
         if (email.isEmpty() || mdp.isEmpty()) {
             showError("Veuillez remplir tous les champs.");
@@ -48,6 +52,7 @@ public class LoginController {
         }
     }
 
+    /** Ouvrir le tableau de bord */
     private void ouvrirDashboard() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/dashboard.fxml"));
@@ -62,6 +67,7 @@ public class LoginController {
         }
     }
 
+    /** Ouvrir la page d'inscription */
     private void ouvrirInscription() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/register.fxml"));
@@ -70,11 +76,28 @@ public class LoginController {
             Scene scene = new Scene(root, 900, 680);
             scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
             stage.setScene(scene);
+            stage.setTitle("Créer un compte — Plateforme Emploi");
         } catch (Exception e) {
             showError("Erreur : " + e.getMessage());
         }
     }
 
+    /** Ouvrir la page "Mot de passe oublié" */
+    private void ouvrirMotDePasseOublie() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/forgot_password.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) forgotPasswordLink.getScene().getWindow();
+            Scene scene = new Scene(root, 480, 360);
+            scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
+            stage.setScene(scene);
+            stage.setTitle("Réinitialiser le mot de passe — Plateforme Emploi");
+        } catch (Exception e) {
+            showError("Erreur : " + e.getMessage());
+        }
+    }
+
+    /** Afficher un message d'erreur */
     private void showError(String msg) {
         errorLabel.setText(msg);
         errorLabel.setVisible(true);

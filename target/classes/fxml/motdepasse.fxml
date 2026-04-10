@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.emploi.controllers.ForgotPasswordController"
+      alignment="CENTER" spacing="20"
+      styleClass="login-form"
+      prefWidth="480" prefHeight="320">
+
+    <!-- Logo -->
+    <FontIcon iconLiteral="fa-key" styleClass="brand-icon"/>
+
+    <Label text="Réinitialiser le mot de passe" styleClass="form-title"/>
+    <Label text="Entrez votre adresse email pour recevoir un nouveau mot de passe"
+           styleClass="form-subtitle" wrapText="true" maxWidth="400"/>
+
+    <!-- Champ email -->
+    <HBox spacing="10" alignment="CENTER_LEFT" maxWidth="340">
+        <FontIcon iconLiteral="fa-envelope" styleClass="icon"/>
+        <TextField fx:id="emailField" promptText="Adresse email"
+                   styleClass="text-field-modern" maxWidth="300"/>
+    </HBox>
+
+    <!-- Message d'erreur ou succès -->
+    <Label fx:id="statusLabel" styleClass="status-label" maxWidth="340" wrapText="true"/>
+
+    <!-- Bouton envoyer -->
+    <Button fx:id="sendBtn" styleClass="btn-primary" maxWidth="340" prefHeight="44">
+        <graphic>
+            <FontIcon iconLiteral="fa-paper-plane" styleClass="icon"/>
+        </graphic>
+        <text>Envoyer</text>
+    </Button>
+
+    <!-- Lien retour -->
+    <Hyperlink fx:id="backToLoginLink" text="Retour à la connexion" styleClass="hyperlink-styled"/>
+</VBox>

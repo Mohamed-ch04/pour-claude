@@ -5,12 +5,12 @@ import com.emploi.utils.DBConnection;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UserDAO {
 
+    /** Inscription d'un nouvel utilisateur */
     public boolean inscrire(User user) {
         String sql = "INSERT INTO users (nom, prenom, email, mot_de_passe, telephone, adresse, formation, niveau_etude) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -38,6 +38,7 @@ public class UserDAO {
         return false;
     }
 
+    /** Connexion utilisateur */
     public User connecter(String email, String motDePasse) {
         String sql = "SELECT * FROM users WHERE email = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -58,6 +59,7 @@ public class UserDAO {
         return null;
     }
 
+    /** Vérifie si un email existe déjà */
     public boolean emailExiste(String email) {
         String sql = "SELECT COUNT(*) FROM users WHERE email = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -71,6 +73,7 @@ public class UserDAO {
         return false;
     }
 
+    /** Mise à jour des informations utilisateur (hors mot de passe) */
     public boolean mettreAJour(User user) {
         String sql = "UPDATE users SET nom=?, prenom=?, telephone=?, adresse=?, formation=?, niveau_etude=? WHERE id=?";
         try (Connection conn = DBConnection.getConnection();
@@ -89,6 +92,36 @@ public class UserDAO {
         return false;
     }
 
+    /** Mise à jour du mot de passe (mot de passe oublié) */
+    public void updatePassword(String email, String hashedPassword) {
+        String sql = "UPDATE users SET mot_de_passe=? WHERE email=?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, hashedPassword);
+            ps.setString(2, email);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] Erreur mise à jour mot de passe : " + e.getMessage());
+        }
+    }
+    public User trouverParEmail(String email) {
+        String sql = "SELECT * FROM users WHERE email = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return mapUser(rs);
+            }
+        } catch (SQLException e) {
+            System.err.println("[UserDAO] Erreur trouverParEmail : " + e.getMessage());
+        }
+        return null;
+    }
+
+
+
+    /** Mapper un ResultSet vers un objet User */
     private User mapUser(ResultSet rs) throws SQLException {
         User u = new User();
         u.setId(rs.getInt("id"));

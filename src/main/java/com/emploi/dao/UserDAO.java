@@ -2,11 +2,8 @@ package com.emploi.dao;
 
 import com.emploi.models.User;
 import com.emploi.utils.DBConnection;
-import org.mindrot.jbcrypt.BCrypt;
 
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class UserDAO {
 
@@ -16,11 +13,10 @@ public class UserDAO {
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            String hash = BCrypt.hashpw(user.getMotDePasse(), BCrypt.gensalt());
             ps.setString(1, user.getNom());
             ps.setString(2, user.getPrenom());
             ps.setString(3, user.getEmail());
-            ps.setString(4, hash);
+            ps.setString(4, user.getMotDePasse()); // déjà hashé dans UserService
             ps.setString(5, user.getTelephone());
             ps.setString(6, user.getAdresse());
             ps.setString(7, user.getFormation());
@@ -36,27 +32,6 @@ public class UserDAO {
             System.err.println("[UserDAO] Erreur inscription : " + e.getMessage());
         }
         return false;
-    }
-
-    /** Connexion utilisateur */
-    public User connecter(String email, String motDePasse) {
-        String sql = "SELECT * FROM users WHERE email = ?";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, email);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                String hash = rs.getString("mot_de_passe");
-                if (BCrypt.checkpw(motDePasse, hash)) {
-                    return mapUser(rs);
-                }
-            }
-        } catch (SQLException e) {
-            System.err.println("[UserDAO] Erreur connexion : " + e.getMessage());
-        }
-        return null;
     }
 
     /** Vérifie si un email existe déjà */
@@ -104,6 +79,8 @@ public class UserDAO {
             System.err.println("[UserDAO] Erreur mise à jour mot de passe : " + e.getMessage());
         }
     }
+
+    /** Trouver un utilisateur par email */
     public User trouverParEmail(String email) {
         String sql = "SELECT * FROM users WHERE email = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -119,8 +96,6 @@ public class UserDAO {
         return null;
     }
 
-
-
     /** Mapper un ResultSet vers un objet User */
     private User mapUser(ResultSet rs) throws SQLException {
         User u = new User();
@@ -128,6 +103,7 @@ public class UserDAO {
         u.setNom(rs.getString("nom"));
         u.setPrenom(rs.getString("prenom"));
         u.setEmail(rs.getString("email"));
+        u.setMotDePasse(rs.getString("mot_de_passe")); // indispensable pour BCrypt.checkpw
         u.setTelephone(rs.getString("telephone"));
         u.setAdresse(rs.getString("adresse"));
         u.setFormation(rs.getString("formation"));

@@ -1,68 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
 
 <HBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.emploi.controllers.CVController"
-      styleClass="page-container" spacing="16">
+      spacing="0" style="-fx-background-color: #f8fafc;" prefHeight="700.0" prefWidth="1000.0">
 
-    <!-- Liste des CVs -->
-    <VBox styleClass="panel-left" prefWidth="240" spacing="8">
-        <Label text="Mes CV" styleClass="panel-title"/>
-        <Button fx:id="btnNouveauCV" text="+ Nouveau CV" styleClass="btn-primary" maxWidth="Infinity"/>
-        <ListView fx:id="cvListView" VBox.vgrow="ALWAYS" styleClass="list-modern"/>
-        <HBox spacing="8">
-            <Button fx:id="btnSupprimer" text="🗑 Supprimer" styleClass="btn-danger" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-            <Button fx:id="btnExporterPDF" text="⬇ PDF" styleClass="btn-secondary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-        </HBox>
-        <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+    <VBox minWidth="280" prefWidth="300" spacing="20"
+          style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0;">
+        <padding>
+            <Insets top="25" right="20" bottom="25" left="20"/>
+        </padding>
+
+        <VBox spacing="5">
+            <Label text="Mes CV" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            <Label text="Créez et gérez vos versions" style="-fx-text-fill: #64748b; -fx-font-size: 13;"/>
+        </VBox>
+
+        <Button fx:id="btnNouveauCV" text="＋  Créer un nouveau CV"
+                maxWidth="Infinity" prefHeight="45"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+        <ListView fx:id="cvListView" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: transparent; -fx-border-color: #e2e8f0; -fx-background-radius: 10;"/>
+
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <Button fx:id="btnExporterPDF" text="⬇  Exporter en PDF" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="38"
+                        style="-fx-background-color: #f1f5f9; -fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                <Button fx:id="btnSupprimer" text="🗑" prefWidth="45" prefHeight="38"
+                        style="-fx-background-color: #fee2e2; -fx-text-fill: #ef4444; -fx-background-radius: 8;"/>
+            </HBox>
+            <Label fx:id="statusLabel" text="Prêt" style="-fx-text-fill: #94a3b8; -fx-font-size: 11;"/>
+        </VBox>
     </VBox>
 
-    <!-- Formulaire CV -->
-    <VBox fx:id="formPane" prefWidth="600" spacing="12" styleClass="panel-right">
-        <Label text="Contenu du CV" styleClass="panel-title"/>
+    <VBox fx:id="formPane" HBox.hgrow="ALWAYS" spacing="0">
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+            <VBox HBox.hgrow="ALWAYS">
+                <TextField fx:id="titreField" promptText="Titre du CV (ex: Développeur Fullstack)"
+                           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-background-color: transparent; -fx-padding: 0;"/>
+                <Label text="Dernière modification : Aujourd'hui" style="-fx-text-fill: #94a3b8; -fx-font-size: 12;"/>
+            </VBox>
+            <Button fx:id="btnSauvegarder" text="💾  Enregistrer les modifications"
+                    prefHeight="40" style="-fx-background-color: #059669; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+        </HBox>
 
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-clean">
-            <VBox spacing="12" styleClass="form-scroll-content">
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+            <VBox spacing="25" style="-fx-padding: 40 100 40 100;">
+                <VBox spacing="30" style="-fx-background-color: white; -fx-padding: 40; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);">
 
-                <VBox spacing="4">
-                    <Label text="Titre du CV" styleClass="field-label"/>
-                    <TextField fx:id="titreField" promptText="Ex: Développeur Java — Stage 2025" styleClass="text-field-modern"/>
+                    <VBox spacing="10">
+                        <Label text="PROFIL PROFESSIONNEL" style="-fx-font-weight: bold; -fx-text-fill: #2563eb; -fx-letter-spacing: 1px;"/>
+                        <TextArea fx:id="resumeArea" wrapText="true" prefRowCount="3" promptText="Décrivez votre valeur ajoutée..."
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <VBox spacing="10">
+                        <Label text="COMPÉTENCES TECHNIQUES" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                        <TextArea fx:id="competencesArea" wrapText="true" prefRowCount="3" promptText="Java, Spring Boot, JavaFX, etc."
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <VBox spacing="10">
+                        <Label text="EXPÉRIENCES" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                        <TextArea fx:id="experiencesArea" wrapText="true" prefRowCount="5" promptText="Détaillez vos missions passées..."
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <HBox spacing="20">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label text="FORMATIONS" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                            <TextArea fx:id="formationsArea" wrapText="true" prefRowCount="4"
+                                      style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                        </VBox>
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label text="LANGUES &amp; LOISIRS" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                            <TextArea fx:id="languesArea" wrapText="true" prefRowCount="4" promptText="Langues, sports, passions..."
+                                      style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                        </VBox>
+                    </HBox>
+
                 </VBox>
-
-                <VBox spacing="4">
-                    <Label text="Résumé / Profil professionnel" styleClass="field-label"/>
-                    <TextArea fx:id="resumeArea" promptText="Décrivez votre profil en 3-5 lignes..." prefRowCount="4" styleClass="textarea-modern"/>
-                </VBox>
-
-                <VBox spacing="4">
-                    <Label text="Compétences" styleClass="field-label"/>
-                    <TextArea fx:id="competencesArea" promptText="Java, JavaFX, SQL, Git..." prefRowCount="3" styleClass="textarea-modern"/>
-                </VBox>
-
-                <VBox spacing="4">
-                    <Label text="Expériences professionnelles" styleClass="field-label"/>
-                    <TextArea fx:id="experiencesArea" promptText="Stagiaire chez X (2024) : développement..." prefRowCount="4" styleClass="textarea-modern"/>
-                </VBox>
-
-                <VBox spacing="4">
-                    <Label text="Formations" styleClass="field-label"/>
-                    <TextArea fx:id="formationsArea" promptText="Licence Informatique — FST (2022-2025)..." prefRowCount="3" styleClass="textarea-modern"/>
-                </VBox>
-
-                <VBox spacing="4">
-                    <Label text="Langues" styleClass="field-label"/>
-                    <TextArea fx:id="languesArea" promptText="Français (courant), Anglais (B2), Arabe (natif)" prefRowCount="2" styleClass="textarea-modern"/>
-                </VBox>
-
-                <VBox spacing="4">
-                    <Label text="Loisirs / Centres d'intérêt" styleClass="field-label"/>
-                    <TextArea fx:id="loisirsArea" promptText="Projets open-source, lecture, sport..." prefRowCount="2" styleClass="textarea-modern"/>
-                </VBox>
-
             </VBox>
         </ScrollPane>
-
-        <Button fx:id="btnSauvegarder" text="💾  Sauvegarder le CV" styleClass="btn-primary" prefHeight="42"/>
     </VBox>
 </HBox>

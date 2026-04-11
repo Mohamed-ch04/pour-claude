@@ -15,7 +15,12 @@
         <maven.compiler.target>21</maven.compiler.target>
         <javafx.version>21</javafx.version>
         <junit.version>5.10.0</junit.version>
+
+        <!-- Encodage explicite pour éviter le warning -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
+
 
     <dependencies>
         <!-- MySQL connector -->

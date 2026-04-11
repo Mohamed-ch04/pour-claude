@@ -1,58 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.emploi.controllers.ProfilController"
-      styleClass="page-container" spacing="16" maxWidth="600">
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.emploi.controllers.ProfilController"
+            fitToWidth="true"
+            style="-fx-background-color: #f8fafc; -fx-background: #f8fafc; -fx-border-color: transparent;">
 
-    <Label text="👤 Mon Profil" styleClass="page-title"/>
+    <VBox spacing="30" maxWidth="850" alignment="TOP_CENTER">
+        <padding>
+            <Insets top="40" right="50" bottom="40" left="50"/>
+        </padding>
 
-    <VBox styleClass="panel-card" spacing="14">
-        <Label text="Informations personnelles" styleClass="section-title"/>
+        <HBox spacing="25" alignment="CENTER_LEFT"
+              style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);">
 
-        <GridPane hgap="16" vgap="10">
-            <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS"/>
-                <ColumnConstraints hgrow="ALWAYS"/>
-            </columnConstraints>
+            <StackPane>
+                <Circle radius="45" fill="#e2e8f0"/>
+                <Label text="👤" style="-fx-font-size: 40;"/>
+                <Button text="+"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-background-radius: 50; -fx-translate-x: 30; -fx-translate-y: 30; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </StackPane>
 
-            <VBox spacing="4" GridPane.columnIndex="0">
-                <Label text="Prénom" styleClass="field-label"/>
-                <TextField fx:id="prenomField" styleClass="text-field-modern"/>
-            </VBox>
-            <VBox spacing="4" GridPane.columnIndex="1">
-                <Label text="Nom" styleClass="field-label"/>
-                <TextField fx:id="nomField" styleClass="text-field-modern"/>
-            </VBox>
-
-            <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
-                <Label text="Email (non modifiable)" styleClass="field-label"/>
-                <TextField fx:id="emailField" styleClass="text-field-readonly"/>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Mon Profil" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                <Label text="Gérez vos informations personnelles et académiques" style="-fx-text-fill: #64748b; -fx-font-size: 14;"/>
             </VBox>
 
-            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                <Label text="Téléphone" styleClass="field-label"/>
-                <TextField fx:id="telephoneField" styleClass="text-field-modern"/>
+            <VBox alignment="CENTER_RIGHT">
+                <Label text="COMPTE VÉRIFIÉ"
+                       style="-fx-background-color: #dcfce7; -fx-text-fill: #166534; -fx-padding: 5 12; -fx-background-radius: 20; -fx-font-size: 11; -fx-font-weight: bold;"/>
             </VBox>
-            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                <Label text="Adresse" styleClass="field-label"/>
-                <TextField fx:id="adresseField" styleClass="text-field-modern"/>
-            </VBox>
+        </HBox>
 
-            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
-                <Label text="Formation / École" styleClass="field-label"/>
-                <TextField fx:id="formationField" styleClass="text-field-modern"/>
-            </VBox>
-            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                <Label text="Niveau d'étude" styleClass="field-label"/>
-                <ComboBox fx:id="niveauEtudeCombo" styleClass="combo-modern" maxWidth="Infinity"/>
-            </VBox>
-        </GridPane>
+        <VBox spacing="25" style="-fx-background-color: white; -fx-padding: 35; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);">
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="📝" style="-fx-font-size: 20;"/>
+                <Label text="Informations personnelles" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            </HBox>
+
+            <Separator/>
+
+            <GridPane hgap="25" vgap="20">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Prénom" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <TextField fx:id="prenomField" prefHeight="45" promptText="Votre prénom"
+                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15;"/>
+                </VBox>
+
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Nom" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <TextField fx:id="nomField" prefHeight="45" promptText="Votre nom"
+                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15;"/>
+                </VBox>
+
+                <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                    <Label text="Adresse Email (Identifiant permanent)" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <TextField fx:id="emailField" editable="false" prefHeight="45"
+                               style="-fx-background-color: #f8fafc; -fx-text-fill: #94a3b8; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 0 15;"/>
+                </VBox>
+
+                <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label text="Téléphone" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <TextField fx:id="telephoneField" prefHeight="45" promptText="+216 -- --- ---"
+                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15;"/>
+                </VBox>
+
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <Label text="Ville / Adresse" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <TextField fx:id="adresseField" prefHeight="45" promptText="Ex: Tunis, El Gazala"
+                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="25" style="-fx-background-color: white; -fx-padding: 35; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);">
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="🎓" style="-fx-font-size: 20;"/>
+                <Label text="Parcours académique" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            </HBox>
+
+            <Separator/>
+
+            <GridPane hgap="25" vgap="20">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="60"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="40"/>
+                </columnConstraints>
+
+                <VBox spacing="8" GridPane.columnIndex="0">
+                    <Label text="Dernière Formation / École" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <TextField fx:id="formationField" prefHeight="45" promptText="Ex: Licence en Informatique"
+                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15;"/>
+                </VBox>
+
+                <VBox spacing="8" GridPane.columnIndex="1">
+                    <Label text="Niveau d'étude" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                    <ComboBox fx:id="niveauEtudeCombo" prefHeight="45" maxWidth="Infinity"
+                              style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-padding: 10 0 0 0;">
+            <Label fx:id="statusLabel" text="" style="-fx-text-fill: #059669; -fx-font-weight: bold;"/>
+            <Button fx:id="btnSauvegarder" text="Sauvegarder les modifications 💾"
+                    prefHeight="50" prefWidth="300"
+                    style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.3), 15, 0, 0, 8);"/>
+        </HBox>
+
     </VBox>
-
-    <HBox spacing="12" alignment="CENTER_LEFT">
-        <Button fx:id="btnSauvegarder" text="💾  Sauvegarder les modifications" styleClass="btn-primary" prefHeight="42"/>
-        <Label fx:id="statusLabel" styleClass="status-label"/>
-    </HBox>
-</VBox>
+</ScrollPane>

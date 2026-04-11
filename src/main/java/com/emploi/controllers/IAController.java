@@ -57,41 +57,45 @@ public class IAController {
         SpinnerValueFactory<Integer> factory = new SpinnerValueFactory.IntegerSpinnerValueFactory(3, 15, 5);
         nbQuestionsSpinner.setValueFactory(factory);
 
+        // Actions
         btnAmeliorerCV.setOnAction(e -> ameliorerCV());
         btnSuggererComp.setOnAction(e -> suggererCompetences());
         btnGenererQuestions.setOnAction(e -> genererQuestions());
         btnEvaluerReponse.setOnAction(e -> evaluerReponse());
     }
 
+    /** Amélioration du CV */
     private void ameliorerCV() {
         CV cv = cvComboIA.getValue();
         String poste = posteViseField.getText().trim();
 
-        if (cv == null) { showStatus("Sélectionnez un CV.", true); return; }
-        if (poste.isEmpty()) { showStatus("Indiquez le poste visé.", true); return; }
+        if (cv == null) { showStatus("⚠ Sélectionnez un CV.", true); return; }
+        if (poste.isEmpty()) { showStatus("⚠ Indiquez le poste visé.", true); return; }
 
         String contenuCV = buildContenuCV(cv);
         lancerRequeteIA(() -> aiService.ameliorerCV(contenuCV, poste), cvResultArea);
     }
 
+    /** Suggestions de compétences */
     private void suggererCompetences() {
         String poste = posteCompField.getText().trim();
         String competences = competencesActuellesArea.getText().trim();
 
-        if (poste.isEmpty()) { showStatus("Indiquez le poste visé.", true); return; }
+        if (poste.isEmpty()) { showStatus("⚠ Indiquez le poste visé.", true); return; }
 
         lancerRequeteIA(() -> aiService.suggererCompetences(competences, poste), compResultArea);
     }
 
+    /** Génération de questions d’entretien */
     private void genererQuestions() {
         String poste = posteEntretienField.getText().trim();
         int nb = nbQuestionsSpinner.getValue();
 
-        if (poste.isEmpty()) { showStatus("Indiquez le poste.", true); return; }
+        if (poste.isEmpty()) { showStatus("⚠ Indiquez le poste.", true); return; }
 
         lancerRequeteIA(() -> {
             String result = aiService.genererQuestionsEntretien(poste, "", nb);
-            // Stocker la première question pour l'évaluation
+            // Stocker la première question pour l’évaluation
             String[] lignes = result.split("\n");
             for (String ligne : lignes) {
                 if (!ligne.isBlank()) { derniereQuestion = ligne; break; }
@@ -100,16 +104,18 @@ public class IAController {
         }, questionsArea);
     }
 
+    /** Évaluation de la réponse */
     private void evaluerReponse() {
         String reponse = reponseArea.getText().trim();
         String poste = posteEntretienField.getText().trim();
 
-        if (reponse.isEmpty()) { showStatus("Écrivez votre réponse d'abord.", true); return; }
-        if (derniereQuestion.isEmpty()) { showStatus("Générez des questions d'abord.", true); return; }
+        if (reponse.isEmpty()) { showStatus("⚠ Écrivez votre réponse d'abord.", true); return; }
+        if (derniereQuestion.isEmpty()) { showStatus("⚠ Générez des questions d'abord.", true); return; }
 
         lancerRequeteIA(() -> aiService.evaluerReponse(derniereQuestion, reponse, poste), evaluationArea);
     }
 
+    /** Lancer une requête IA avec indicateur de chargement */
     private void lancerRequeteIA(java.util.function.Supplier<String> tache, TextArea cible) {
         setLoading(true);
         cible.setText("⏳ Analyse en cours...");
@@ -119,20 +125,22 @@ public class IAController {
             Platform.runLater(() -> {
                 cible.setText(resultat);
                 setLoading(false);
-                showStatus("Analyse terminée ✓", false);
+                showStatus("✅ Analyse terminée", false);
             });
         });
     }
 
+    /** Construire le contenu du CV */
     private String buildContenuCV(CV cv) {
         StringBuilder sb = new StringBuilder();
-        if (cv.getResume() != null)       sb.append("Résumé: ").append(cv.getResume()).append("\n");
-        if (cv.getCompetences() != null)  sb.append("Compétences: ").append(cv.getCompetences()).append("\n");
-        if (cv.getExperiences() != null)  sb.append("Expériences: ").append(cv.getExperiences()).append("\n");
-        if (cv.getFormations() != null)   sb.append("Formations: ").append(cv.getFormations()).append("\n");
+        if (cv.getResume() != null)       sb.append("Résumé : ").append(cv.getResume()).append("\n");
+        if (cv.getCompetences() != null)  sb.append("Compétences : ").append(cv.getCompetences()).append("\n");
+        if (cv.getExperiences() != null)  sb.append("Expériences : ").append(cv.getExperiences()).append("\n");
+        if (cv.getFormations() != null)   sb.append("Formations : ").append(cv.getFormations()).append("\n");
         return sb.toString();
     }
 
+    /** Gestion du chargement */
     private void setLoading(boolean loading) {
         loadingIndicator.setVisible(loading);
         btnAmeliorerCV.setDisable(loading);
@@ -141,8 +149,10 @@ public class IAController {
         btnEvaluerReponse.setDisable(loading);
     }
 
+    /** Affichage du statut */
     private void showStatus(String msg, boolean isError) {
         statusLabel.setText(msg);
-        statusLabel.setStyle(isError ? "-fx-text-fill: #e74c3c;" : "-fx-text-fill: #27ae60;");
+        statusLabel.setStyle(isError ? "-fx-text-fill: #e74c3c; -fx-font-weight: bold;"
+                : "-fx-text-fill: #27ae60; -fx-font-weight: bold;");
     }
 }

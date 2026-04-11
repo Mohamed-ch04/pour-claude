@@ -1,63 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.emploi.controllers.LoginController"
-            styleClass="root-pane"
-            prefWidth="900" prefHeight="620">
+            prefWidth="1000" prefHeight="700"
+            style="-fx-background-color: white;">
 
-    <!-- Partie gauche : branding -->
     <left>
-        <VBox styleClass="login-left" prefWidth="380">
-            <VBox styleClass="brand-box" VBox.vgrow="ALWAYS">
-                <Label text="🎯" styleClass="brand-icon"/>
-                <Label text="CareerBoost" styleClass="brand-title"/>
-                <Label text="Votre plateforme intelligente&#10;de préparation à l'emploi" styleClass="brand-subtitle"/>
-                <VBox styleClass="feature-list" spacing="12">
-                    <Label text="✦  Améliorez votre CV avec l'IA" styleClass="feature-item"/>
-                    <Label text="✦  Simulez des entretiens réels" styleClass="feature-item"/>
-                    <Label text="✦  Découvrez les offres adaptées" styleClass="feature-item"/>
-                    <Label text="✦  Exportez en PDF professionnel" styleClass="feature-item"/>
-                </VBox>
+        <VBox prefWidth="420" alignment="CENTER_LEFT" spacing="35"
+              style="-fx-background-color: linear-gradient(to bottom right, #1e293b, #334155); -fx-padding: 50;">
+
+            <VBox spacing="10">
+                <Label text="🎯" style="-fx-font-size: 45;"/>
+                <Label text="CareerBoost"
+                       style="-fx-text-fill: white; -fx-font-size: 32; -fx-font-weight: bold; -fx-letter-spacing: 1px;"/>
+                <Label text="Propulsez votre carrière avec l'intelligence artificielle."
+                       wrapText="true" style="-fx-text-fill: #94a3b8; -fx-font-size: 16; -fx-line-spacing: 5;"/>
+            </VBox>
+
+            <VBox spacing="25">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="✓" style="-fx-text-fill: #38bdf8; -fx-font-size: 18; -fx-font-weight: bold;"/>
+                    <Label text="Optimisation de CV par IA (Gemini)" style="-fx-text-fill: #cbd5e1; -fx-font-size: 14;"/>
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="✓" style="-fx-text-fill: #38bdf8; -fx-font-size: 18; -fx-font-weight: bold;"/>
+                    <Label text="Simulateur d'entretien réaliste" style="-fx-text-fill: #cbd5e1; -fx-font-size: 14;"/>
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="✓" style="-fx-text-fill: #38bdf8; -fx-font-size: 18; -fx-font-weight: bold;"/>
+                    <Label text="Accès aux offres d'emploi ciblées" style="-fx-text-fill: #cbd5e1; -fx-font-size: 14;"/>
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="✓" style="-fx-text-fill: #38bdf8; -fx-font-size: 18; -fx-font-weight: bold;"/>
+                    <Label text="Export PDF aux standards RH" style="-fx-text-fill: #cbd5e1; -fx-font-size: 14;"/>
+                </HBox>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="5">
+                <Label text="Rejoignez +2000 candidats" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                <Label text="© 2026 CareerBoost Inc." style="-fx-text-fill: #64748b; -fx-font-size: 11;"/>
             </VBox>
         </VBox>
     </left>
 
-    <!-- Partie centrale : formulaire de connexion -->
     <center>
-        <VBox styleClass="login-form" alignment="CENTER" spacing="20">
-            <Label text="Bienvenue" styleClass="form-title"/>
-            <Label text="Connectez-vous à votre espace" styleClass="form-subtitle"/>
+        <VBox alignment="CENTER" style="-fx-background-color: #f8fafc;">
+            <VBox maxWidth="400" spacing="25"
+                  style="-fx-background-color: white; -fx-padding: 45; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 20, 0, 0, 10);">
 
-            <VBox spacing="6" maxWidth="340">
-                <Label text="Adresse email" styleClass="field-label"/>
-                <TextField fx:id="emailField" promptText="votre@email.com"
-                           styleClass="text-field-modern" maxWidth="340"/>
+                <VBox spacing="8">
+                    <Label text="Bon retour 👋"
+                           style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Label text="Ravi de vous revoir ! Connectez-vous."
+                           style="-fx-text-fill: #64748b; -fx-font-size: 14;"/>
+                </VBox>
+
+                <VBox spacing="18">
+                    <VBox spacing="8">
+                        <Label text="Adresse email" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;"/>
+                        <TextField fx:id="emailField" promptText="votre@email.com"
+                                   prefHeight="45"
+                                   style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15 0 15;"/>
+                    </VBox>
+
+                    <VBox spacing="8">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Mot de passe" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 13;" HBox.hgrow="ALWAYS"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Hyperlink fx:id="forgotPasswordLink" text="Oublié ?"
+                                       style="-fx-text-fill: #2563eb; -fx-font-size: 12; -fx-underline: false; -fx-padding: 0;"/>
+                        </HBox>
+                        <PasswordField fx:id="passwordField" promptText="••••••••"
+                                       prefHeight="45"
+                                       style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 15 0 15;"/>
+                    </VBox>
+
+                    <Label fx:id="errorLabel" managed="false" visible="false"
+                           style="-fx-text-fill: #ef4444; -fx-font-size: 12; -fx-font-weight: bold;"/>
+
+                    <Button fx:id="loginBtn" text="Se connecter"
+                            maxWidth="Infinity" prefHeight="50"
+                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-background-radius: 10; -fx-cursor: hand;"/>
+                </VBox>
+
+                <Separator/>
+
+                <HBox alignment="CENTER" spacing="5">
+                    <Label text="Nouveau ici ?" style="-fx-text-fill: #64748b;"/>
+                    <Hyperlink fx:id="registerLink" text="Créer un compte"
+                               style="-fx-text-fill: #2563eb; -fx-font-weight: bold; -fx-underline: false;"/>
+                </HBox>
             </VBox>
-
-            <VBox spacing="6" maxWidth="340">
-                <Label text="Mot de passe" styleClass="field-label"/>
-                <PasswordField fx:id="passwordField" promptText="••••••••"
-                               styleClass="text-field-modern" maxWidth="340"/>
-            </VBox>
-
-            <Label fx:id="errorLabel" styleClass="error-label" maxWidth="340" wrapText="true"/>
-
-            <Button fx:id="loginBtn" text="Se connecter"
-                    styleClass="btn-primary" maxWidth="340" prefHeight="44"/>
-
-            <!-- Liens sous le bouton -->
-            <HBox alignment="CENTER" spacing="6">
-                <Label text="Pas encore de compte ?" styleClass="link-hint"/>
-                <Hyperlink fx:id="registerLink" text="Créer un compte" styleClass="hyperlink-styled"/>
-            </HBox>
-
-            <HBox alignment="CENTER" spacing="6">
-                <Label text="Mot de passe oublié ?" styleClass="link-hint"/>
-                <Hyperlink fx:id="forgotPasswordLink" text="Réinitialiser" styleClass="hyperlink-styled"/>
-            </HBox>
         </VBox>
     </center>
 </BorderPane>

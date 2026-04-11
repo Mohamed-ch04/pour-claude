@@ -34,8 +34,12 @@ public class UserService {
     public User connecter(String email, String motDePasse) {
         if (email.isBlank() || motDePasse.isBlank()) return null;
         User user = userDAO.trouverParEmail(email);
-        if (user != null && BCrypt.checkpw(motDePasse, user.getMotDePasse())) {
-            return user;
+
+        // Vérification sécurisée : éviter NullPointerException
+        if (user != null && user.getMotDePasse() != null && !user.getMotDePasse().isBlank()) {
+            if (BCrypt.checkpw(motDePasse, user.getMotDePasse())) {
+                return user;
+            }
         }
         return null;
     }
@@ -53,8 +57,11 @@ public class UserService {
         // userDAO.saveResetToken(email, token);
 
         // Envoyer un email avec lien de réinitialisation
-        String message = "Cliquez sur ce lien pour réinitialiser votre mot de passe : "
-                + "http://localhost:8080/reset?token=" + token;
+        String message = "Bonjour,\n\n"
+                + "Vous avez demandé à réinitialiser votre mot de passe.\n"
+                + "Cliquez sur ce lien pour continuer : "
+                + "http://localhost:8080/reset?token=" + token + "\n\n"
+                + "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.";
 
         EmailService.sendPasswordReset(email, message);
         return true;

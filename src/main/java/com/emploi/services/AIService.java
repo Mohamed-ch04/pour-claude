@@ -2,13 +2,11 @@ package com.emploi.services;
 
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
-import org.apache.http.HttpException; // Import manquant ajouté
-
-import java.io.IOException;
 
 public class AIService {
 
     private final Client client = new Client();
+    private static final String MODEL = "gemini-3-flash-preview";
 
     /**
      * Méthode utilitaire pour centraliser les appels et la gestion des erreurs.
@@ -16,17 +14,18 @@ public class AIService {
     private String executeGeminiCall(String prompt) {
         try {
             GenerateContentResponse response = client.models.generateContent(
-                    "gemini-3-flash-preview",
+                    MODEL,
                     prompt,
                     null
             );
             return response.text();
-        } catch (IOException | HttpException e) {
-            // Capture les deux exceptions pour régler l'erreur de compilation
-            return "Erreur lors de l'appel à Gemini : " + e.getMessage();
+        } catch (Exception e) {
+            // Capture toute exception pour éviter les crashs
+            return "⚠ Erreur lors de l'appel à Gemini : " + e.getMessage();
         }
     }
 
+    /** Amélioration du CV */
     public String ameliorerCV(String contenuCV, String posteVise) {
         String prompt = String.format("""
             Tu es un expert RH et coach carrière.
@@ -48,6 +47,7 @@ public class AIService {
         return executeGeminiCall(prompt);
     }
 
+    /** Suggestions de compétences */
     public String suggererCompetences(String competencesActuelles, String posteVise) {
         String prompt = String.format("""
             Tu es un expert en recrutement tech.
@@ -60,12 +60,13 @@ public class AIService {
             - Soft skills recommandées
             - Certifications valorisantes
 
-            Réponds en français avec des explications courtes pour chaque compétence.
+            Réponds en français avec des explications courtes et motivantes pour chaque compétence.
             """, competencesActuelles, posteVise);
 
         return executeGeminiCall(prompt);
     }
 
+    /** Génération de questions d’entretien */
     public String genererQuestionsEntretien(String poste, String competences, int nombreQuestions) {
         String prompt = String.format("""
             Tu es un recruteur expérimenté qui prépare un entretien pour le poste : %s
@@ -77,13 +78,17 @@ public class AIService {
             - Questions de mise en situation
             - Une question piège classique
 
-            Pour chaque question, indique le type et ce que le recruteur cherche à évaluer.
-            Réponds en français.
+            Pour chaque question, indique :
+            - Le type de question
+            - Ce que le recruteur cherche à évaluer
+
+            Réponds en français, de façon claire et structurée.
             """, poste, competences, nombreQuestions);
 
         return executeGeminiCall(prompt);
     }
 
+    /** Évaluation d’une réponse d’entretien */
     public String evaluerReponse(String question, String reponse, String poste) {
         String prompt = String.format("""
             Tu es un recruteur expert. Évalue cette réponse d'entretien.
@@ -93,12 +98,12 @@ public class AIService {
             Réponse du candidat : %s
 
             Donne :
-            1. Note sur 10
+            1. Une note sur 10
             2. Points positifs
             3. Points à améliorer
             4. Suggestion de reformulation
 
-            Sois constructif et encourageant. Réponds en français.
+            Sois constructif, encourageant et motivant. Réponds en français.
             """, poste, question, reponse);
 
         return executeGeminiCall(prompt);

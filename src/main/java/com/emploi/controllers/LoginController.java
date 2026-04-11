@@ -88,7 +88,8 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/forgot_password.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) forgotPasswordLink.getScene().getWindow();
-            Scene scene = new Scene(root, 480, 360);
+            // Taille harmonisée avec login
+            Scene scene = new Scene(root, 900, 620);
             scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
             stage.setScene(scene);
             stage.setTitle("Réinitialiser le mot de passe — Plateforme Emploi");

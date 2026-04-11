@@ -1,91 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.emploi.controllers.IAController"
-      styleClass="page-container" spacing="12">
+      spacing="25" style="-fx-background-color: #f8fafc;">
 
-    <HBox alignment="CENTER_LEFT" spacing="12">
-        <Label text="🤖 Assistant IA — Gemini" styleClass="page-title"/>
-        <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24"/>
-        <Label fx:id="statusLabel" styleClass="status-label"/>
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20"
+          style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+        <StackPane>
+            <Label text="🤖" style="-fx-font-size: 32;"/>
+            <ProgressIndicator fx:id="loadingIndicator" visible="false" prefWidth="40" prefHeight="40"/>
+        </StackPane>
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Assistant IA Intelligent" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            <Label fx:id="statusLabel" text="Propulsé par Gemini — Prêt à vous aider" style="-fx-text-fill: #64748b; -fx-font-size: 13;"/>
+        </VBox>
     </HBox>
 
-    <TabPane VBox.vgrow="ALWAYS" styleClass="tab-pane-modern">
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE"
+             style="-fx-background-color: transparent;">
 
-        <!-- Onglet 1 : Amélioration CV -->
-        <Tab text="📄  Améliorer mon CV" closable="false">
-            <HBox spacing="16" style="-fx-padding: 16;">
-                <VBox spacing="10" prefWidth="320">
-                    <Label text="Sélectionnez un CV" styleClass="field-label"/>
-                    <ComboBox fx:id="cvComboIA" promptText="Choisir un CV" styleClass="combo-modern" maxWidth="Infinity"/>
-                    <Label text="Poste visé" styleClass="field-label"/>
-                    <TextField fx:id="posteViseField" promptText="Ex: Développeur Java, Data Analyst..." styleClass="text-field-modern"/>
-                    <Button fx:id="btnAmeliorerCV" text="✨  Analyser et améliorer" styleClass="btn-ai" maxWidth="Infinity" prefHeight="42"/>
-                    <Label text="L'IA analysera votre CV et proposera des améliorations concrètes." styleClass="hint-label" wrapText="true"/>
+        <Tab text="📄  Optimisation CV">
+            <HBox spacing="25" style="-fx-padding: 25 0 0 0;">
+                <VBox spacing="20" prefWidth="350" minWidth="350"
+                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                    <Label text="Configuration" style="-fx-font-weight: bold; -fx-font-size: 16; -fx-text-fill: #1e293b;"/>
+
+                    <VBox spacing="8">
+                        <Label text="Choisir un CV" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12;"/>
+                        <ComboBox fx:id="cvComboIA" promptText="Sélectionner un fichier..." maxWidth="Infinity" prefHeight="40"
+                                  style="-fx-background-color: #f1f5f9; -fx-background-radius: 8;"/>
+                    </VBox>
+
+                    <VBox spacing="8">
+                        <Label text="Poste visé" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12;"/>
+                        <TextField fx:id="posteViseField" promptText="Ex: Développeur Fullstack" prefHeight="40"
+                                   style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                    </VBox>
+
+                    <Button fx:id="btnAmeliorerCV" text="✨ Analyser mon CV" maxWidth="Infinity" prefHeight="50"
+                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+                    <VBox style="-fx-background-color: #eff6ff; -fx-padding: 15; -fx-background-radius: 10;">
+                        <Label text="Conseil IA" style="-fx-text-fill: #1e40af; -fx-font-weight: bold; -fx-font-size: 12;"/>
+                        <Label text="L'IA compare vos compétences aux mots-clés du poste pour booster votre score ATS."
+                               wrapText="true" style="-fx-text-fill: #1e40af; -fx-font-size: 11;"/>
+                    </VBox>
                 </VBox>
-                <VBox spacing="6" HBox.hgrow="ALWAYS">
-                    <Label text="Suggestions de l'IA" styleClass="field-label"/>
-                    <TextArea fx:id="cvResultArea" editable="false" VBox.vgrow="ALWAYS"
-                              promptText="Les suggestions apparaîtront ici..." styleClass="textarea-ai"
-                              prefHeight="300"/>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="15"
+                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                    <Label text="Analyse et Suggestions" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                    <TextArea fx:id="cvResultArea" VBox.vgrow="ALWAYS" editable="false" wrapText="true"
+                              promptText="Les recommandations détaillées s'afficheront ici..."
+                              style="-fx-background-color: #f8fafc; -fx-control-inner-background: #f8fafc; -fx-font-family: 'Segoe UI'; -fx-font-size: 14; -fx-background-radius: 10;"/>
                 </VBox>
             </HBox>
         </Tab>
 
-        <!-- Onglet 2 : Compétences manquantes -->
-        <Tab text="🧩  Compétences manquantes" closable="false">
-            <HBox spacing="16" style="-fx-padding: 16;">
-                <VBox spacing="10" prefWidth="320">
-                    <Label text="Poste visé" styleClass="field-label"/>
-                    <TextField fx:id="posteCompField" promptText="Ex: DevOps Engineer" styleClass="text-field-modern"/>
-                    <Label text="Vos compétences actuelles" styleClass="field-label"/>
-                    <TextArea fx:id="competencesActuellesArea" promptText="Java, MySQL, Git..."
-                              prefHeight="150" styleClass="textarea-modern"/>
-                    <Button fx:id="btnSuggererComp" text="🔍  Identifier les lacunes" styleClass="btn-ai" maxWidth="Infinity" prefHeight="42"/>
+        <Tab text="🧩  Analyse des Lacunes">
+            <HBox spacing="25" style="-fx-padding: 25 0 0 0;">
+                <VBox spacing="20" prefWidth="350" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15;">
+                    <Label text="Vérification de profil" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                    <VBox spacing="8">
+                        <Label text="Métier cible" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                        <TextField fx:id="posteCompField" promptText="Ex: Cloud Architect" prefHeight="40" style="-fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="8">
+                        <Label text="Vos Skills actuels" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                        <TextArea fx:id="competencesActuellesArea" prefHeight="200" wrapText="true" style="-fx-background-radius: 8;"/>
+                    </VBox>
+                    <Button fx:id="btnSuggererComp" text="🔍 Identifier les manques" maxWidth="Infinity" prefHeight="45"
+                            style="-fx-background-color: #7c3aed; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10;"/>
                 </VBox>
-                <VBox spacing="6" HBox.hgrow="ALWAYS">
-                    <Label text="Compétences recommandées" styleClass="field-label"/>
-                    <TextArea fx:id="compResultArea" editable="false" VBox.vgrow="ALWAYS"
-                              promptText="Résultats de l'analyse..." styleClass="textarea-ai"
-                              prefHeight="300"/>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15;">
+                    <Label text="Roadmap de progression" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                    <TextArea fx:id="compResultArea" VBox.vgrow="ALWAYS" editable="false" style="-fx-control-inner-background: #fdf4ff;"/>
                 </VBox>
             </HBox>
         </Tab>
 
-        <!-- Onglet 3 : Simulation entretien -->
-        <Tab text="🎤  Simulation entretien" closable="false">
-            <VBox spacing="12" style="-fx-padding: 16;">
-                <HBox spacing="12" alignment="CENTER_LEFT">
-                    <VBox spacing="4">
-                        <Label text="Poste" styleClass="field-label"/>
-                        <TextField fx:id="posteEntretienField" promptText="Poste visé" styleClass="text-field-modern" prefWidth="240"/>
+        <Tab text="🎤  Coach Entretien">
+            <VBox spacing="20" style="-fx-padding: 25 0 0 0;">
+                <HBox spacing="20" alignment="CENTER_LEFT"
+                      style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15;">
+                    <VBox spacing="8">
+                        <Label text="Simuler pour quel poste ?" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="posteEntretienField" prefWidth="300" prefHeight="40" style="-fx-background-radius: 8;"/>
                     </VBox>
-                    <VBox spacing="4">
-                        <Label text="Nombre de questions" styleClass="field-label"/>
-                        <Spinner fx:id="nbQuestionsSpinner" prefWidth="100" styleClass="spinner-modern"/>
+                    <VBox spacing="8">
+                        <Label text="Difficulté (Questions)" style="-fx-font-weight: bold;"/>
+                        <Spinner fx:id="nbQuestionsSpinner" prefWidth="100" prefHeight="40" style="-fx-background-radius: 8;"/>
                     </VBox>
-                    <VBox spacing="4" alignment="BOTTOM_LEFT">
-                        <Button fx:id="btnGenererQuestions" text="🎯  Générer les questions" styleClass="btn-ai" prefHeight="36"/>
-                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnGenererQuestions" text="🎯 Lancer la simulation" prefHeight="45" prefWidth="200"
+                            style="-fx-background-color: #059669; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10;"/>
                 </HBox>
 
-                <HBox spacing="12">
-                    <VBox spacing="6" prefWidth="360">
-                        <Label text="Questions d'entretien" styleClass="field-label"/>
-                        <TextArea fx:id="questionsArea" editable="false"
-                                  promptText="Les questions générées par l'IA..." styleClass="textarea-ai"
-                                  prefHeight="200"/>
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+                    <VBox spacing="15" prefWidth="400" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15;">
+                        <Label text="Questions de l'IA" style="-fx-font-weight: bold; -fx-text-fill: #059669;"/>
+                        <TextArea fx:id="questionsArea" VBox.vgrow="ALWAYS" editable="false" wrapText="true" style="-fx-control-inner-background: #f0fdf4;"/>
                     </VBox>
-                    <VBox spacing="6" HBox.hgrow="ALWAYS">
-                        <Label text="Votre réponse" styleClass="field-label"/>
-                        <TextArea fx:id="reponseArea" prefHeight="120"
-                                  promptText="Tapez votre réponse ici..." styleClass="textarea-modern"/>
-                        <Button fx:id="btnEvaluerReponse" text="📊  Évaluer ma réponse" styleClass="btn-ai" prefHeight="36"/>
-                        <Label text="Évaluation" styleClass="field-label"/>
-                        <TextArea fx:id="evaluationArea" editable="false" prefHeight="120"
-                                  promptText="L'IA évaluera votre réponse..." styleClass="textarea-ai"/>
+
+                    <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15;">
+                        <Label text="Votre Entraînement" style="-fx-font-weight: bold;"/>
+                        <TextArea fx:id="reponseArea" prefHeight="150" promptText="Rédigez votre réponse ici pour analyse..." style="-fx-background-radius: 10;"/>
+                        <Button fx:id="btnEvaluerReponse" text="📊 Analyser ma réponse" maxWidth="Infinity" prefHeight="40"
+                                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                        <Separator/>
+                        <Label text="Feedback du Coach" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                        <TextArea fx:id="evaluationArea" VBox.vgrow="ALWAYS" editable="false" wrapText="true" style="-fx-control-inner-background: #f0f9ff;"/>
                     </VBox>
                 </HBox>
             </VBox>
